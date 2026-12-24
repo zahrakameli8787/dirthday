@@ -1,0 +1,921 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday 💙</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    color: white;
+    background: linear-gradient(160deg,
+        #020617, #082f49, #101039);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    color: #082f49;
+    background: #7dd3fc;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin: 12px;
+    box-shadow: 0 0 20px #38bdf8;
+    transition: transform .2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+h1 {
+    color: #bae6fd;
+    text-shadow: 0 0 20px #38bdf8;
+    font-size: 32px;
+}
+
+h2 {
+    color: #7dd3fc;
+}
+
+p {
+    font-size: 17px;
+    line-height: 2.2;
+    max-width: 600px;
+}
+
+#sky, #effects, #balloons {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#sky { z-index: 0; }
+#balloons { z-index: 1; }
+#effects { z-index: 10; }
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 8px #7dd3fc;
+    }
+}
+
+.page {
+    display: none;
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 65px 20px 30px;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.page.active {
+    display: flex;
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    font-size: 80px;
+    animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+    to { transform: scale(1.2); }
+}
+
+#musicBtn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 20;
+    margin: 0;
+    padding: 10px 15px;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 48px;
+    height: 62px;
+    border-radius: 50%;
+    background-image: radial-gradient(
+        circle at 30% 25%, #ffffff88, transparent 40%);
+    animation: floatUp 9s linear infinite;
+}
+
+.balloon:after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 45px;
+    width: 1px;
+    background: #bae6fd;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-130vh) rotate(15deg); }
+}
+
+/* Cake */
+
+.cake {
+    position: relative;
+    width: 260px;
+    margin: 85px auto 20px;
+}
+
+.tier {
+    margin: auto;
+    border-radius: 10px;
+    border-top: 9px solid #e0f2fe;
+    box-shadow: 0 0 15px #38bdf8;
+}
+
+.tier1 {
+    width: 145px;
+    height: 55px;
+    background: #38bdf8;
+}
+
+.tier2 {
+    width: 200px;
+    height: 65px;
+    background: #0284c7;
+}
+
+.tier3 {
+    width: 260px;
+    height: 75px;
+    background: #075985;
+}
+
+#candles {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+}
+
+.candle {
+    width: 5px;
+    height: 30px;
+    background: repeating-linear-gradient(
+        45deg, white, white 4px,
+        #38bdf8 4px, #38bdf8 8px);
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    bottom: 100%;
+    left: -1px;
+    width: 7px;
+    height: 13px;
+    background: #ffb84d;
+    border-radius: 50%;
+    box-shadow: 0 0 12px orange;
+    animation: flicker .4s infinite alternate;
+}
+
+@keyframes flicker {
+    to { transform: scale(.8); }
+}
+
+/* Fireworks */
+
+.spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1.5s forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Relationship timer */
+
+.timer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+}
+    .timeBox {
+    min-width: 65px;
+    padding: 12px;
+    border: 1px solid #38bdf8;
+    border-radius: 14px;
+    background: #38bdf822;
+}
+
+.timeBox span {
+    display: block;
+    font-size: 27px;
+    color: #7dd3fc;
+}
+
+/* Message stars */
+
+.messageStars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.messageStars button {
+    background: transparent;
+    box-shadow: none;
+    font-size: 34px;
+    padding: 5px;
+    margin: 6px;
+}
+
+#starMessage {
+    min-height: 55px;
+    color: #bae6fd;
+}
+
+/* Car */
+
+.car {
+    width: 90%;
+    max-width: 440px;
+    animation: drive 2s ease-out;
+}
+
+@keyframes drive {
+    from { transform: translateX(70vw); }
+    to { transform: translateX(0); }
+}
+
+/* Envelope */
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    background: #0369a1;
+    border-radius: 12px;
+    box-shadow: 0 0 35px #38bdf8;
+    margin: 25px;
+    padding: 0;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #38bdf8;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+}
+
+.seal {
+    position: absolute;
+    top: 42%;
+    left: 42%;
+    font-size: 35px;
+}
+
+.letter {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff12;
+    border: 1px solid #38bdf8;
+    border-radius: 20px;
+    padding: 22px;
+    line-height: 2.3;
+    text-align: right;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 400px) {
+    h1 { font-size: 26px; }
+    p { font-size: 15px; }
+    .timeBox { min-width: 58px; padding: 8px; }
+    .neon-name {
+    font-size: 38px;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 0 10px #00c3ff,
+                 0 0 20px #005eff,
+                 0 0 40px #005eff;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div id="balloons"></div>
+<div id="effects"></div>
+
+<audio id="music" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<!-- PAGE 1: Welcome -->
+    <h2 class="neon-name">ابوالفضل</h2>
+
+<section class="page active" id="page1">
+    <div class="heart">💙</div>
+    <h1>Happy Birthday</h1>
+    <p>
+        یه سورپرایز خیلی خاص برات آماده کردم...
+        <br>
+        آماده‌ای وارد دنیای تولدت بشی؟
+    </p>
+    <button onclick="startSurprise()">
+        شروع سورپرایز 🎁
+    </button>
+</section>
+
+<!-- PAGE 2: Cake -->
+
+<section class="page" id="page2">
+    <h1>🎂 تولدت مبارک عشق من</h1>
+    <p>چشماتو ببند و یه آرزوی قشنگ کن...</p>
+
+    <div class="cake">
+        <div id="candles"></div>
+        <div class="tier tier1"></div>
+        <div class="tier tier2"></div>
+        <div class="tier tier3"></div>
+    </div>
+
+    <button id="blowBtn" onclick="blowCandles()">
+        فوت کردن شمع‌ها 🕯️
+    </button>
+
+    <p id="wishText"></p>
+
+    <button id="cakeNext" class="hidden"
+            onclick="showPage(3)">
+        ادامه سورپرایز 💙
+    </button>
+</section>
+
+<!-- PAGE 3: Relationship timer -->
+
+<section class="page" id="page3">
+    <div class="heart">💙</div>
+    <h1>داستان من و تو</h1>
+
+    <p>از ۱۱ اردیبهشت ۱۴۰۴ تا همین لحظه...</p>
+
+    <div class="timer">
+        <div class="timeBox">
+            <span id="days">0</span> روز
+        </div>
+        <div class="timeBox">
+            <span id="hours">0</span> ساعت
+        </div>
+        <div class="timeBox">
+            <span id="minutes">0</span> دقیقه
+        </div>
+        <div class="timeBox">
+            <span id="seconds">0</span> ثانیه
+        </div>
+    </div>
+
+    <p>
+        از روزی که من بودم که بهت پیام دادم،
+        تا امروز که هنوزم انتخاب منی.
+    </p>
+
+    <button onclick="showPage(4)">ادامه ✨</button>
+</section>
+
+<!-- PAGE 4: Message stars -->
+
+<section class="page" id="page4">
+    <h1>⭐ ستاره‌های آسمون ما</h1>
+    <p>هر ستاره رو لمس کن، یه حرف برات دارم.</p>
+
+    <div class="messageStars">
+        <button onclick="showMessage(0)">⭐</button>
+        <button onclick="showMessage(1)">⭐</button>
+        <button onclick="showMessage(2)">⭐</button>
+        <button onclick="showMessage(3)">⭐</button>
+        <button onclick="showMessage(4)">⭐</button>
+    </div>
+
+    <p id="starMessage"></p>
+
+    <button onclick="showPage(5)">
+        آرزوهای من برای تو 💙
+    </button>
+</section>
+
+<!-- PAGE 5: Dream car -->
+    <section class="page" id="page5">
+    <h1>برای تمام آرزوهات</h1>
+
+    
+
+    <p>
+        می‌دونم چقدر برای آرزوهات تلاش می‌کنی.
+        <br>
+        دلم می‌خواد یه روز همه‌شون رو
+        یکی‌یکی به دست بیاری.
+        <br>
+        این نگاه همیشه به موفق شدنت ایمان داره.
+    </p>
+
+    <button onclick="showPage(6)">
+        یه نامه برات دارم 💌
+    </button>
+</section>
+
+<!-- PAGE 6: Envelope -->
+
+<section class="page" id="page6">
+    <h1>نامه‌ای برای تو</h1>
+    <p>پاکت رو باز کن...</p>
+
+    <button class="envelope" onclick="openLetter()"
+            aria-label="باز کردن نامه">
+        <span class="seal">💙</span>
+    </button>
+</section>
+
+<!-- PAGE 7: Birthday letter -->
+
+<section class="page" id="page7">
+    <h1>💌 برای قشنگ‌ترین انتخابم</h1>
+
+    <div class="letter" id="letterText"></div>
+
+    <button id="finalBtn" class="hidden"
+            onclick="finishBirthday()">
+        آخرین سورپرایز 🎆
+    </button>
+</section>
+
+<!-- PAGE 8: Final -->
+
+<section class="page" id="page8">
+    <div class="heart">💙</div>
+    <h1>Happy Birthday My Love</h1>
+
+    <p>
+        تولدت مبارک عشق من.
+        <br>
+        امیدوارم امسال، سال رسیدنت باشه.
+        <br>
+        به تمام آرزوهات...
+    </p>
+
+    <h2>این نگاه همیشه به موفق شدنت ایمان داره.</h2>
+
+    <button onclick="fireworkShow()">
+        دوباره آتش‌بازی 🎆
+    </button>
+</section>
+
+<script>
+
+    /* =========================
+       PERSONAL SETTINGS
+    ========================= */
+
+    // سن تولد
+    var age = 20;
+
+    // تاریخ شروع رابطه: 11 اردیبهشت 1404
+    var startDate = new Date("2025-05-01T00:00:00+03:30");
+
+
+    /* =========================
+       STARS
+    ========================= */
+
+    for (var i = 0; i < 120; i++) {
+
+        var star = document.createElement("div");
+        star.className = "star";
+
+        var size = Math.random() * 3 + 1;
+
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+
+        star.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        document.getElementById("sky").appendChild(star);
+    }
+
+
+    /* =========================
+       PAGE NAVIGATION
+    ========================= */
+
+    function showPage(number) {
+
+        var pages = document.querySelectorAll(".page");
+
+        for (var i = 0; i < pages.length; i++) {
+            pages[i].classList.remove("active");
+        }
+
+        document.getElementById("page" + number)
+            .classList.add("active");
+
+        window.scrollTo(0, 0);
+    }
+
+
+    /* =========================
+       MUSIC
+    ========================= */
+
+    var music = document.getElementById("music");
+
+    function playMusic() {
+
+        var result = music.play();
+
+        if (result !== undefined) {
+            result.catch(function () {
+                document.getElementById("musicBtn")
+                    .textContent = "🎵";
+            });
+        }
+    }
+
+    music.addEventListener("play", function () {
+        document.getElementById("musicBtn")
+            .textContent = "⏸";
+    });
+
+    music.addEventListener("pause", function () {
+        document.getElementById("musicBtn")
+            .textContent = "🎵";
+    });
+
+    function toggleMusic() {
+
+        if (music.paused) {
+            playMusic();
+        } else {
+            music.pause();
+        }
+    }
+
+
+    /* =========================
+       START SURPRISE
+    ========================= */
+
+    function startSurprise() {
+
+        playMusic();
+        createBalloons();
+        showPage(2);
+    }
+
+
+    /* =========================
+       BALLOONS
+    ========================= */
+
+    function createBalloons() {
+
+        var colors = [
+            "#38bdf8",
+            "#0284c7",
+            "#2563eb",
+            "#93c5fd",
+            "#c0c0c0"
+        ];
+
+        for (var i = 0; i < 18; i++) {
+
+            var balloon = document.createElement("div");
+
+            balloon.className = "balloon";
+
+            balloon.style.left = Math.random() * 92 + "%";
+
+            balloon.style.backgroundColor =
+                colors[i % colors.length];
+
+            balloon.style.animationDelay =
+                -Math.random() * 9 + "s";
+
+            document.getElementById("balloons")
+                .appendChild(balloon);
+        }
+    }
+
+
+    /* =========================
+       CAKE AND CANDLES
+    ========================= */
+    for (var i = 0; i < age; i++) {
+
+        var candle = document.createElement("div");
+        candle.className = "candle";
+
+        var flame = document.createElement("div");
+        flame.className = "flame";
+
+        candle.appendChild(flame);
+
+        document.getElementById("candles")
+            .appendChild(candle);
+    }
+
+    function blowCandles() {
+
+        var flames = document.querySelectorAll(".flame");
+
+        for (var i = 0; i < flames.length; i++) {
+            flames[i].style.display = "none";
+        }
+
+        document.getElementById("blowBtn")
+            .classList.add("hidden");
+
+        document.getElementById("wishText")
+            .textContent = "آرزوت قبول باشه عزیز دلم 💙";
+
+        document.getElementById("cakeNext")
+            .classList.remove("hidden");
+
+        fireworkShow();
+    }
+
+
+    /* =========================
+       FIREWORKS
+    ========================= */
+
+    function fireworkShow() {
+
+        for (var i = 0; i < 8; i++) {
+            setTimeout(createFirework, i * 350);
+        }
+    }
+
+    function createFirework() {
+
+        var x = Math.random() * window.innerWidth;
+        var y = Math.random() * window.innerHeight * .6;
+
+        var colors = [
+            "#38bdf8",
+            "#ffffff",
+            "#60a5fa",
+            "#c084fc",
+            "#fde68a"
+        ];
+
+        for (var i = 0; i < 45; i++) {
+
+            var spark = document.createElement("div");
+            spark.className = "spark";
+
+            var angle = Math.random() * Math.PI * 2;
+            var distance = Math.random() * 130 + 40;
+
+            spark.style.left = x + "px";
+            spark.style.top = y + "px";
+
+            spark.style.backgroundColor =
+                colors[i % colors.length];
+
+            spark.style.boxShadow =
+                "0 0 10px " + colors[i % colors.length];
+
+            spark.style.setProperty(
+                "--x", Math.cos(angle) * distance + "px"
+            );
+
+            spark.style.setProperty(
+                "--y", Math.sin(angle) * distance + "px"
+            );
+
+            document.getElementById("effects")
+                .appendChild(spark);
+
+            removeSpark(spark);
+        }
+    }
+
+    function removeSpark(spark) {
+
+        setTimeout(function() {
+            spark.parentNode.removeChild(spark);
+        }, 1600);
+    }
+
+
+    /* =========================
+       RELATIONSHIP TIMER
+    ========================= */
+
+    function updateTimer() {
+
+        var now = new Date();
+
+        var difference = Math.max(
+            0, now.getTime() - startDate.getTime()
+        );
+
+        var days = Math.floor(difference / 86400000);
+
+        var hours = Math.floor(
+            difference / 3600000
+        ) % 24;
+
+        var minutes = Math.floor(
+            difference / 60000
+        ) % 60;
+
+        var seconds = Math.floor(
+            difference / 1000
+        ) % 60;
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+
+    /* =========================
+       STAR MESSAGES
+    ========================= */
+
+    var messages = [
+
+        "چون هنوزم انتخاب منی 💙",
+
+        "چون تلاش‌هات رو می‌بینم ✨",
+
+        "چون به موفق شدنت ایمان دارم 🌟",
+
+        "چون دلم می‌خواد کنارت آینده بسازم 💙",
+
+        "چون از روز اول خودم تو رو انتخاب کردم ❤️"
+
+    ];
+
+    function showMessage(number) {
+
+        document.getElementById("starMessage")
+            .textContent = messages[number];
+    }
+
+
+    /* =========================
+       BIRTHDAY LETTER
+    ========================= */
+
+    var letter =
+
+    "تولدت مبارک، قشنگ‌ترین انتخاب من 💙\n\n" +
+
+    "می‌دونی چی برام قشنگه؟ اینکه یه روز من بودم " +
+    "که بهت پیام دادم، من بودم که دلم خواست " +
+    "بشناسمت و من بودم که از بین اون همه آدم، " +
+    "تو رو انتخاب کردم.\n\n" +
+
+    "از ۱۱ اردیبهشت ۱۴۰۴ تا امروز، کلی خاطره ساختیم؛ " +
+    "بعضیاشون انقدر قشنگن که دلم می‌خواد هزار بار " +
+    "برگردم و دوباره زندگی‌شون کنم.\n\n" +
+
+    "می‌دونم این مدت چقدر بهت سخت گذشته. " +
+    "می‌دونم برای مغازه‌ات، برای آرزوهات و برای " +
+    "ساختن آینده‌ای که توی ذهنته چقدر تلاش کردی.\n\n" +
+
+    "شاید هنوز اون‌جایی نباشی که دلت می‌خواست، " +
+    "ولی من بهت ایمان دارم. به همون پسری که با " +
+    "وجود همه‌ی سختیا هنوز داره تلاش می‌کنه.\n\n" + "دلم می‌خواد یه روز کنار هم وایسیم، " +
+"به همه‌ی این روزای سخت نگاه کنیم و بگیم: " +
+"دیدی بالاخره شد؟\n\n" +
+
+"آرزوی تولدم برای تو اینه که امسال، " +
+"سال رسیدنت باشه؛ رسیدن به آرامش، موفقیت " +
+"و همه‌ی چیزایی که براشون زحمت کشیدی.\n\n" +
+
+"و آرزوی خودم؟ اینکه بتونم آزاد و با خیال راحت " +
+"کنارت زندگی کنم و از معمولی‌ترین لحظه‌های " +
+"زندگی‌مون قشنگ‌ترین خاطره‌ها رو بسازم.\n\n" +
+
+"اگه یه روز خسته شدی و به خودت شک کردی، " +
+"فقط یادت بیاد این نگاه همیشه به موفق شدنت " +
+"ایمان داره.\n\n" +
+
+"تولدت مبارک عشق من؛ " +
+"خوشحالم که اون روز من بودم که بهت پیام دادم " +
+"و خوشحال‌ترم که هنوزم از ته قلبم تو رو انتخاب می‌کنم. 💙";
+
+
+    /* =========================
+       TYPEWRITER EFFECT
+    ========================= */
+
+    var typingStarted = false;
+
+    function openLetter() {
+
+        if (typingStarted) return;
+
+        typingStarted = true;
+        showPage(7);
+
+        var index = 0;
+        var target = document.getElementById("letterText");
+
+        target.textContent = "";
+
+        function typeLetter() {
+
+            if (index < letter.length) {
+
+                target.textContent += letter.charAt(index);
+                index++;
+
+                setTimeout(typeLetter, 20);
+
+            } else {
+
+                document.getElementById("finalBtn")
+                    .classList.remove("hidden");
+            }
+        }
+
+        typeLetter();
+    }
+
+
+    /* =========================
+       FINAL SURPRISE
+    ========================= */
+
+    function finishBirthday() {
+
+        showPage(8);
+        fireworkShow();
+    }
+
+</script>
+
+</body>
+</html>
